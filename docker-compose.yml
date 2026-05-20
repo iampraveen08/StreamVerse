@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   app:
     build: .
@@ -7,16 +5,11 @@ services:
       - "8080:8080"
     env_file: .env
     depends_on:
-      mysql:
-        condition: service_started
-      mongo:
-        condition: service_started
-      redis:
-        condition: service_started
-      zookeeper:
-        condition: service_started
-      kafka:
-        condition: service_started
+      - mysql
+      - mongo
+      - redis
+      - zookeeper
+      - kafka
     restart: unless-stopped
 
   mysql:
