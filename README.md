@@ -399,6 +399,138 @@ This includes database, MongoDB, Redis, and disk health status.
 - If `JWT_SECRET` is not set, the default secret `ChangeMePlease` is used, which is insecure for production.
 - Use `docker compose logs app` to inspect Spring Boot startup and database connectivity errors.
 
+## Project setup
+
+Prerequisites:
+
+- Docker & Docker Compose (for full stack local development)
+- Java 17 (for local development / building)
+- Maven (for building locally if you do not use Docker)
+
+Quick setup steps:
+
+1. Copy environment example into `.env` and edit if needed:
+
+```bash
+cp .env.example .env
+# edit .env to adjust DB passwords, ports, or other settings
+```
+
+2. Start the full development stack (recommended):
+
+```bash
+docker compose up --build
+```
+
+3. Build and run locally without Docker (optional):
+
+```bash
+# build jar
+mvn -DskipTests package
+
+# run the app
+mvn spring-boot:run
+```
+
+4. Open the app and docs:
+
+- App: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui.html
+
+## Folder structure
+
+Top-level layout (important files and folders):
+
+```
+StreamVerse/
+├─ .env.example         # example env vars for Docker Compose
+├─ docker-compose.yml   # local development stack (app, mysql, mongo, redis, kafka)
+├─ Dockerfile           # multi-stage build for app image
+├─ pom.xml              # Maven project descriptor
+├─ src/
+│  ├─ main/
+│  │  ├─ java/com/enveu/streamverse/   # application code
+│  │  │  ├─ controller/                # REST controllers (AuthController, ContentController)
+│  │  │  ├─ service/                   # service layer
+│  │  │  ├─ dto/                       # request/response DTOs
+│  │  │  ├─ config/                    # Security, Redis, Kafka configs
+│  │  │  └─ security/                  # JWT provider and filters
+│  │  └─ resources/
+│  │     ├─ application.yml            # runtime configuration
+│  │     └─ static/                    # optional admin UI files
+│  └─ test/                            # unit / integration tests
+└─ README.md
+```
+
+Notes:
+
+- Controllers are under `src/main/java/com/enveu/streamverse/controller`.
+- DTOs and request/response shapes live in `src/main/java/com/enveu/streamverse/dto`.
+- Security config and filters are in `src/main/java/com/enveu/streamverse/config` and `.../security`.
+
+## How to run the project (detailed)
+
+Run the full stack with Docker Compose (recommended for local dev):
+
+```bash
+cp .env.example .env      # create env file and edit as needed
+docker compose up --build # builds the app image and starts all services
+
+# check logs
+docker compose logs -f app
+
+# stop
+docker compose down
+```
+
+Build and run locally (no Docker):
+
+```bash
+# set environment variables (example uses MYSQL running remotely/local)
+export SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/streamverse
+export SPRING_DATASOURCE_USERNAME=root
+export SPRING_DATASOURCE_PASSWORD=password
+export SPRING_DATA_MONGODB_URI=mongodb://localhost:27017/streamverse
+export SPRING_REDIS_URL=redis://localhost:6379
+
+# build
+mvn -DskipTests package
+
+# run
+mvn spring-boot:run
+```
+
+Running tests:
+
+```bash
+mvn test
+```
+
+Common troubleshooting tips:
+
+- If Maven fails resolving dependencies while building inside Docker, run `mvn -X package` locally to see full debug output and confirm network access to Maven Central.
+- The Docker build stage runs `mvn -DskipTests package`; if downloads fail, ensure your host has internet access and Maven Central is reachable from inside Docker.
+- If you need to speed up rebuilds during development, consider using `docker compose up --build --no-deps app` to rebuild only the app image.
+
+## Quick commands reference
+
+```bash
+# start stack
+docker compose up --build
+
+# rebuild only app image
+docker compose build app
+
+# view app logs
+docker compose logs -f app
+
+# run local maven build
+mvn -DskipTests package
+
+# run locally with spring-boot
+mvn spring-boot:run
+```
+
 ## Production considerations
 
 This repository is primarily a developer/demo backend. For production use:
