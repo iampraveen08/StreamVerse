@@ -35,7 +35,17 @@ public class JwtTokenProvider {
 
     @PostConstruct
     public void init() {
-        byte[] keyBytes = Decoders.BASE64.decode(secret);
+        byte[] keyBytes;
+        try {
+            keyBytes = Decoders.BASE64.decode(secret);
+        } catch (IllegalArgumentException ex) {
+            keyBytes = secret.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        }
+        if (keyBytes.length < 32) {
+            byte[] expanded = new byte[32];
+            System.arraycopy(keyBytes, 0, expanded, 0, keyBytes.length);
+            keyBytes = expanded;
+        }
         this.signingKey = Keys.hmacShaKeyFor(keyBytes);
     }
 

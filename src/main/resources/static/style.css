@@ -1,0 +1,93 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #f1f5f9;
+}
+body {
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(17, 24, 39, 0.08);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.hidden {
+  display: none;
+}
+h1,
+h2 {
+  margin-top: 0;
+}
+input,
+textarea,
+button {
+  font: inherit;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  transition: background 0.2s ease;
+}
+button:hover {
+  background: #1d4ed8;
+}
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.filters {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-bottom: 20px;
+}
+.content-card {
+  display: grid;
+  gap: 12px;
+}
+.meta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  color: #475569;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+button.secondary {
+  background: #64748b;
+}
+.hint {
+  margin-top: 12px;
+  color: #475569;
+}

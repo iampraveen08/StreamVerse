@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamVerse Admin</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="container">
+    <h1>StreamVerse Content Admin</h1>
+
+    <section id="login-section">
+        <div class="card">
+            <h2>Login</h2>
+            <form id="login-form">
+                <label>Username</label>
+                <input id="username" type="text" required />
+                <label>Password</label>
+                <input id="password" type="password" required />
+                <button type="submit">Login</button>
+            </form>
+            <p class="hint">Use role names: ROLE_ADMIN or ROLE_VIEWER when registering via API.</p>
+        </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+        <div class="toolbar">
+            <button id="logout-btn">Logout</button>
+            <button id="create-btn">New Content</button>
+        </div>
+        <div class="filters">
+            <input id="search" placeholder="Search title, description, tags" />
+            <input id="category" placeholder="Category" />
+            <input id="status" placeholder="Status" />
+            <button id="filter-btn">Search</button>
+        </div>
+        <div id="content-list"></div>
+    </section>
+
+    <section id="editor" class="hidden">
+        <div class="card">
+            <h2 id="editor-title">Create content</h2>
+            <form id="content-form">
+                <input id="content-id" type="hidden" />
+                <label>Title</label>
+                <input id="title" required />
+                <label>Description</label>
+                <textarea id="description" rows="4" required></textarea>
+                <label>Type</label>
+                <input id="type" required />
+                <label>Category</label>
+                <input id="category-field" required />
+                <label>Status</label>
+                <input id="status-field" required />
+                <label>Tags (comma separated)</label>
+                <input id="tags" />
+                <label>Subtitles (comma separated)</label>
+                <input id="subtitles" />
+                <label>Custom Fields (json)</label>
+                <textarea id="customFields" rows="2" placeholder='{"rating":"PG"}'></textarea>
+                <label>Region Availability (json)</label>
+                <textarea id="regionAvailability" rows="2" placeholder='{"US":true,"EU":false}'></textarea>
+                <div class="actions">
+                    <button type="submit">Save</button>
+                    <button type="button" id="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
