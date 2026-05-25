@@ -28,7 +28,7 @@ h2 {
 }
 input,
 textarea,
-button {
+select {
   font: inherit;
 }
 label {
@@ -37,7 +37,8 @@ label {
   margin: 12px 0 6px;
 }
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid #cbd5e1;

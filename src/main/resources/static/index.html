@@ -20,7 +20,27 @@
                 <input id="password" type="password" required />
                 <button type="submit">Login</button>
             </form>
-            <p class="hint">Use role names: ROLE_ADMIN or ROLE_VIEWER when registering via API.</p>
+            <p class="hint">Don't have an account? <button type="button" id="toggle-register-btn" style="background:none; border:none; color:blue; cursor:pointer; text-decoration:underline;">Register here</button></p>
+        </div>
+
+        <div class="card" id="register-form" style="display:none;">
+            <h2>Register</h2>
+            <form>
+                <label>Username</label>
+                <input id="register-username" type="text" required />
+                <label>Password</label>
+                <input id="register-password" type="password" required />
+                <label>Confirm Password</label>
+                <input id="register-confirm-password" type="password" required />
+                <label>Role</label>
+                <select id="register-role" required>
+                    <option value="">Select a role</option>
+                    <option value="ADMIN">Admin</option>
+                    <option value="VIEWER">Viewer</option>
+                </select>
+                <button type="submit">Register</button>
+            </form>
+            <p class="hint">Already have an account? <button type="button" id="back-to-login-btn" style="background:none; border:none; color:blue; cursor:pointer; text-decoration:underline;">Login here</button></p>
         </div>
     </section>
 

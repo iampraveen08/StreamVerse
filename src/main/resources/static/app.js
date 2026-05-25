@@ -5,16 +5,45 @@ const loginSection = document.getElementById('login-section');
 const dashboard = document.getElementById('dashboard');
 const editor = document.getElementById('editor');
 const loginForm = document.getElementById('login-form');
+const registerForm = document.getElementById('register-form');
 const logoutBtn = document.getElementById('logout-btn');
 const createBtn = document.getElementById('create-btn');
 const filterBtn = document.getElementById('filter-btn');
 const contentList = document.getElementById('content-list');
 const contentForm = document.getElementById('content-form');
 const cancelBtn = document.getElementById('cancel-btn');
+const toggleRegisterBtn = document.getElementById('toggle-register-btn');
+const backToLoginBtn = document.getElementById('back-to-login-btn');
 
 const state = {
     token: localStorage.getItem(tokenKey),
 };
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    if (state.token) {
+        showDashboard();
+    }
+    setupEventListeners();
+});
+
+function setupEventListeners() {
+    loginForm.addEventListener('submit', login);
+    registerForm.addEventListener('submit', register);
+    logoutBtn.addEventListener('click', logout);
+    createBtn.addEventListener('click', createNewContent);
+    filterBtn.addEventListener('click', loadContent);
+    contentForm.addEventListener('submit', saveContent);
+    cancelBtn.addEventListener('click', () => editor.classList.add('hidden'));
+    toggleRegisterBtn.addEventListener('click', () => {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+    });
+    backToLoginBtn.addEventListener('click', () => {
+        registerForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+    });
+}
 
 function authHeaders() {
     return {
@@ -23,23 +52,88 @@ function authHeaders() {
     };
 }
 
+async function register(event) {
+    event.preventDefault();
+    const username = document.getElementById('register-username').value;
+    const password = document.getElementById('register-password').value;
+    const confirmPassword = document.getElementById('register-confirm-password').value;
+    const role = document.getElementById('register-role').value;
+    
+    if (password !== confirmPassword) {
+        alert('Passwords do not match');
+        return;
+    }
+    
+    if (!role) {
+        alert('Please select a role');
+        return;
+    }
+
+    try {
+        const response = await fetch(`${apiBase}/auth/register`, {
+            method: 'POST',
+            body: JSON.stringify({ username, password, role }),
+            headers: { 'Content-Type': 'application/json' },
+        });
+        const body = await response.json();
+        
+        if (!response.ok) {
+            alert(`Registration failed: ${body.error?.message || 'Unknown error'}`);
+            return;
+        }
+        
+        state.token = body.data.token;
+        localStorage.setItem(tokenKey, state.token);
+        showDashboard();
+    } catch (error) {
+        console.error('Registration error:', error);
+        alert(`Registration failed: ${error.message}`);
+    }
+}
+
 async function login(event) {
     event.preventDefault();
     const username = document.getElementById('username').value;
     const password = document.getElementById('password').value;
-    const response = await fetch(`${apiBase}/auth/login`, {
-        method: 'POST',
-        body: JSON.stringify({ username, password }),
-        headers: { 'Content-Type': 'application/json' },
-    });
-    const body = await response.json();
-    if (!response.ok) {
-        alert(body.error?.message || 'Login failed');
-        return;
+    
+    try {
+        const response = await fetch(`${apiBase}/auth/login`, {
+            method: 'POST',
+            body: JSON.stringify({ username, password }),
+            headers: { 'Content-Type': 'application/json' },
+        });
+        const body = await response.json();
+        
+        if (!response.ok) {
+            alert(`Login failed: ${body.error?.message || 'Invalid credentials'}`);
+            console.log('Response:', response.status, body);
+            return;
+        }
+        
+        if (!body.data || !body.data.token) {
+            alert('Login failed: No token received');
+            return;
+        }
+        
+        state.token = body.data.token;
+        localStorage.setItem(tokenKey, state.token);
+        showDashboard();
+    } catch (error) {
+        console.error('Login error:', error);
+        alert(`Login failed: ${error.message}`);
     }
-    state.token = body.data.token;
-    localStorage.setItem(tokenKey, state.token);
-    showDashboard();
+}
+
+function logout() {
+    state.token = null;
+    localStorage.removeItem(tokenKey);
+    loginForm.classList.remove('hidden');
+    registerForm.classList.add('hidden');
+    loginForm.reset();
+    registerForm.reset();
+    loginSection.classList.remove('hidden');
+    dashboard.classList.add('hidden');
+    editor.classList.add('hidden');
 }
 
 function showDashboard() {

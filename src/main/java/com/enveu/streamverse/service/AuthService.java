@@ -34,7 +34,12 @@ public class AuthService {
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new IllegalArgumentException("username already exists");
         }
-        UserEntity user = new UserEntity(request.getUsername(), passwordEncoder.encode(request.getPassword()), request.getRole());
+        String role = request.getRole();
+        // Ensure role has ROLE_ prefix for Spring Security compatibility
+        if (!role.startsWith("ROLE_")) {
+            role = "ROLE_" + role;
+        }
+        UserEntity user = new UserEntity(request.getUsername(), passwordEncoder.encode(request.getPassword()), role);
         userRepository.save(user);
         var principal = new UserPrincipal(user);
         var authentication = new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());

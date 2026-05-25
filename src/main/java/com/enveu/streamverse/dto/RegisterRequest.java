@@ -12,7 +12,7 @@ public class RegisterRequest {
     private String password;
 
     @NotBlank(message = "role is required")
-    @Pattern(regexp = "^(ROLE_ADMIN|ROLE_VIEWER)$", message = "role must be ROLE_ADMIN or ROLE_VIEWER")
+    @Pattern(regexp = "^(ROLE_)?(ADMIN|VIEWER)$", message = "role must be ADMIN, VIEWER, ROLE_ADMIN, or ROLE_VIEWER")
     private String role;
 
     public String getUsername() {
